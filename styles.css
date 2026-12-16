@@ -70,10 +70,7 @@ a { color: inherit; text-decoration: none; }
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background:
-        radial-gradient(60% 60% at 15% 10%, rgba(34, 197, 94, 0.18) 0%, transparent 60%),
-        radial-gradient(50% 50% at 90% 10%, rgba(56, 189, 248, 0.12) 0%, transparent 60%),
-        radial-gradient(40% 40% at 50% 100%, rgba(34, 197, 94, 0.08) 0%, transparent 60%);
+    background: radial-gradient(55% 40% at 50% 0%, rgba(34, 197, 94, 0.10), transparent 70%);
 }
 
 body::before {
@@ -139,12 +136,11 @@ body::before {
     width: 34px;
     height: 34px;
     border-radius: 10px;
-    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    background: var(--brand);
     color: #04210f;
     font-family: var(--font-mono);
     font-weight: 700;
     font-size: 13px;
-    box-shadow: 0 0 24px var(--brand-glow);
 }
 
 .brand-name {
@@ -160,12 +156,15 @@ body::before {
 .nav-links a {
     font-size: 0.92rem;
     color: var(--text-dim);
+    padding: 11px 6px; /* >=44px touch target */
     transition: color 0.2s;
 }
 .nav-links a:hover { color: var(--text); }
 
 @media (max-width: 720px) {
-    .nav-links { display: none; }
+    .nav { flex-wrap: wrap; row-gap: 6px; }
+    .nav-links { gap: 10px; flex-wrap: wrap; }
+    .nav-links a { padding: 11px 3px; }
 }
 
 /* ---------- Hero ---------- */
@@ -218,12 +217,7 @@ body::before {
     margin: 0 0 24px;
 }
 
-.gradient-text {
-    background: linear-gradient(135deg, #86efac 0%, var(--brand) 40%, #38bdf8 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
+.title-dim { color: var(--text-dim); }
 
 .hero-sub {
     font-size: clamp(1rem, 1.6vw, 1.18rem);
@@ -239,6 +233,21 @@ body::before {
     justify-content: center;
 }
 
+.hero-db {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin: 30px 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    color: var(--text-dim);
+}
+.hero-db svg { color: var(--brand); flex-shrink: 0; }
+.hero-db strong { color: var(--text); font-weight: 700; }
+
+
 /* ---------- Buttons ---------- */
 .btn {
     display: inline-flex;
@@ -250,19 +259,15 @@ body::before {
     font-size: 0.95rem;
     border: 1px solid transparent;
     cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    transition: background 0.2s ease, border-color 0.2s ease;
     white-space: nowrap;
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+    background: var(--brand);
     color: #04210f;
-    box-shadow: 0 10px 30px -10px var(--brand-glow), inset 0 1px 0 rgba(255,255,255,0.25);
 }
-.btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 18px 40px -12px var(--brand-glow), inset 0 1px 0 rgba(255,255,255,0.3);
-}
+.btn-primary:hover { background: #4ade80; }
 
 .btn-ghost {
     background: rgba(255, 255, 255, 0.04);
@@ -273,44 +278,54 @@ body::before {
 .btn-ghost:hover {
     background: rgba(255, 255, 255, 0.08);
     border-color: rgba(255, 255, 255, 0.2);
-    transform: translateY(-2px);
 }
 
+/* Telegram pill: white icon circle expands across the button on hover, plane spins (adapted from Uiverse/Dotmira design, official Telegram gradient #2AABEE -> #229ED9) */
 .btn-telegram {
-    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
-    color: #051826;
-    box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.5);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 8px 26px 8px 8px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #2aabee, #229ed9);
+    color: #fff;
+    transition: color 0.35s ease;
 }
-.btn-telegram:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 18px 40px -12px rgba(56, 189, 248, 0.6);
+.btn-telegram::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 8px;
+    top: 50%;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    transform: translateY(-50%) scale(1);
+    transition: transform 0.45s cubic-bezier(0.65, 0, 0.25, 1);
 }
+.btn-telegram:hover { color: #229ed9; }
+.btn-telegram:hover::before { transform: translateY(-50%) scale(12); }
+.btn-telegram:active { filter: brightness(0.96); }
 
 .telegram-icon {
-    width: 20px;
-    height: 20px;
-    fill: currentColor;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: #229ed9;
+    flex-shrink: 0;
+    transition: transform 0.45s cubic-bezier(0.65, 0, 0.25, 1);
 }
+.telegram-icon svg { width: 20px; height: 20px; }
+.btn-telegram:hover .telegram-icon { transform: rotate(360deg); }
 
 /* ---------- Section heads ---------- */
 .section-head {
     text-align: center;
     max-width: 680px;
     margin: 0 auto 48px;
-}
-
-.section-tag {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--brand);
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: var(--brand-soft);
-    margin-bottom: 14px;
-    font-weight: 600;
 }
 
 h2 {
@@ -334,10 +349,6 @@ main > section {
     padding: 0;
     overflow: hidden;
     box-shadow: var(--shadow-lg);
-    transition: transform 0.4s ease;
-}
-.screenshot-container:hover {
-    transform: translateY(-6px);
 }
 
 .window-bar {
@@ -373,32 +384,18 @@ main > section {
 .stat-card {
     background: linear-gradient(180deg, var(--surface), var(--bg-soft));
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     padding: 32px 28px;
     text-align: left;
     position: relative;
     overflow: hidden;
     transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
-.stat-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(80% 60% at 0% 0%, rgba(34,197,94,0.12), transparent 60%);
-    opacity: 0;
-    transition: opacity 0.3s;
-    pointer-events: none;
-}
-.stat-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(34, 197, 94, 0.25);
-    box-shadow: var(--shadow);
-}
-.stat-card:hover::before { opacity: 1; }
+.stat-card:hover { border-color: rgba(34, 197, 94, 0.25); }
 
 .stat-card-feature {
     border-color: rgba(34, 197, 94, 0.3);
-    background: linear-gradient(180deg, rgba(34,197,94,0.08), var(--bg-soft));
+    background: var(--surface-2);
 }
 
 .stat-icon {
@@ -434,7 +431,7 @@ main > section {
 .ghost-pill {
     display: inline-block;
     margin-top: 16px;
-    padding: 8px 14px;
+    padding: 12px 18px;
     border-radius: 999px;
     background: rgba(255,255,255,0.05);
     border: 1px solid var(--border-strong);
@@ -473,31 +470,13 @@ main > section {
 .feature-card {
     background: linear-gradient(180deg, var(--surface), var(--bg-soft));
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     padding: 28px;
     transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
     position: relative;
     overflow: hidden;
 }
-.feature-card::after {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, rgba(34,197,94,0.4), transparent 40%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-            mask-composite: exclude;
-    opacity: 0;
-    transition: opacity 0.3s;
-    pointer-events: none;
-}
-.feature-card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow);
-}
-.feature-card:hover::after { opacity: 1; }
+.feature-card:hover { border-color: rgba(34, 197, 94, 0.35); }
 
 .feature-card .feature-icon {
     display: inline-grid;
@@ -506,8 +485,8 @@ main > section {
     height: 44px;
     border-radius: 12px;
     background: var(--brand-soft);
+    color: var(--brand);
     margin-bottom: 18px;
-    font-size: 22px;
 }
 
 .feature-card h3 {
@@ -540,7 +519,6 @@ main > section {
     border-radius: var(--radius-lg);
     padding: 36px;
 }
-.panel .section-tag { margin-bottom: 12px; }
 .panel h2 {
     font-size: 1.4rem;
     margin-bottom: 20px;
@@ -602,10 +580,7 @@ main > section {
     border-radius: var(--radius);
     transition: border-color 0.25s, transform 0.25s;
 }
-.step-list li:hover {
-    border-color: rgba(34, 197, 94, 0.3);
-    transform: translateX(4px);
-}
+.step-list li:hover { border-color: rgba(34, 197, 94, 0.3); }
 .step-list li > span {
     flex-shrink: 0;
     width: 32px;
@@ -639,7 +614,7 @@ main > section {
     position: relative;
 }
 .tip-list li::before {
-    content: "✦";
+    content: "—";
     position: absolute;
     left: 18px;
     top: 16px;
@@ -650,21 +625,12 @@ main > section {
 /* ---------- Contact ---------- */
 .contact-section {
     text-align: center;
-    background: linear-gradient(135deg, var(--surface), var(--bg-soft));
+    background: var(--surface);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-xl);
     padding: 64px 32px;
     position: relative;
     overflow: hidden;
-}
-.contact-section::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(50% 60% at 50% 0%, rgba(56,189,248,0.15), transparent 70%),
-        radial-gradient(50% 60% at 50% 100%, rgba(34,197,94,0.1), transparent 70%);
-    pointer-events: none;
 }
 .contact-section > * { position: relative; }
 .contact-section h2 { margin-bottom: 12px; }
@@ -731,9 +697,10 @@ main > section {
 /* ---------- Ad notice (shown on first click, before the popunder tab) ---------- */
 .ad-notice {
     position: fixed;
-    top: 16px;
+    bottom: 16px;
     left: 50%;
     transform: translateX(-50%);
+    width: max-content; /* escape the left:50% shrink-to-fit trap that squeezed it on mobile */
     z-index: 2147483647; /* tie with the popunder overlay; DOM order decides, JS re-appends on show */
     pointer-events: none; /* never blocks the page click underneath */
     display: flex;
@@ -752,7 +719,7 @@ main > section {
 .ad-notice button {
     pointer-events: auto;
     flex-shrink: 0;
-    padding: 6px 14px;
+    padding: 11px 18px;
     border: none;
     border-radius: var(--radius-sm);
     background: var(--brand);
@@ -765,11 +732,24 @@ main > section {
 /* ---------- Responsive ---------- */
 @media (max-width: 720px) {
     main > section { margin: 64px 0; }
+    .container { padding: 0 18px; }
     .panel, .panel-wide { padding: 28px; }
     .contact-section { padding: 44px 22px; }
     .hero { padding: 48px 16px 16px; }
+    .ad-notice { font-size: 0.86rem; bottom: 12px; }
+    .footer-inner { justify-content: center; text-align: center; }
     .site-header { padding-bottom: 32px; }
     .btn { padding: 12px 18px; font-size: 0.9rem; }
     .hero-actions { width: 100%; }
     .hero-actions .btn { flex: 1; justify-content: center; }
+}
+
+/* ---------- Focus & reduced motion ---------- */
+:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
 }

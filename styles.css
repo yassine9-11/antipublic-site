@@ -728,6 +728,40 @@ main > section {
     border: 0;
 }
 
+/* ---------- Ad notice (shown on first click, before the popunder tab) ---------- */
+.ad-notice {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2147483647; /* tie with the popunder overlay; DOM order decides, JS re-appends on show */
+    pointer-events: none; /* never blocks the page click underneath */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: min(560px, calc(100vw - 32px));
+    padding: 12px 16px;
+    background: var(--surface-3);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    font-size: 0.9rem;
+}
+.ad-notice[hidden] { display: none; }
+.ad-notice p { margin: 0; }
+.ad-notice button {
+    pointer-events: auto;
+    flex-shrink: 0;
+    padding: 6px 14px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--brand);
+    color: #04210f;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 720px) {
     main > section { margin: 64px 0; }

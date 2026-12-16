@@ -56,6 +56,41 @@
     <link rel="shortcut icon" type="image/png" href="logo.png">
 <base target="_blank">
 <base target="_blank">
+    <script>
+        // Cap the popunder at 1 per page load: after the first pop, block window.open,
+        // overlay-link clicks, and re-injected full-screen overlays. Refresh re-arms it (in-memory only, no storage).
+        (() => {
+            let popped = false;
+            const isFullScreenOverlay = (el) => {
+                if (!el || el.tagName !== 'DIV' || el.id === 'ad-notice') return false;
+                const r = el.getBoundingClientRect();
+                return getComputedStyle(el).position === 'fixed' && r.width >= innerWidth * 0.9 && r.height >= innerHeight * 0.9;
+            };
+            const sweepOverlays = () => document.querySelectorAll('body > div').forEach((el) => { if (isFullScreenOverlay(el)) el.remove(); });
+            const origOpen = window.open.bind(window);
+            window.open = (...args) => {
+                if (popped) return null;
+                const win = origOpen(...args);
+                if (win) { popped = true; setTimeout(sweepOverlays, 0); } // popup-blocked (null) must not eat the allowance
+                return win;
+            };
+            document.addEventListener('click', (e) => {
+                const a = e.target.closest?.('a');
+                if (!a || !isFullScreenOverlay(a.parentElement)) return;
+                if (popped) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    a.parentElement.remove();
+                } else {
+                    popped = true;
+                    setTimeout(() => a.parentElement.remove(), 0);
+                }
+            }, true);
+            addEventListener('DOMContentLoaded', () => {
+                new MutationObserver(() => { if (popped) sweepOverlays(); }).observe(document.body, { childList: true });
+            });
+        })();
+    </script>
     <script data-cfasync="false" src="https://accountut.com/1/a1d93bdd9c1756a1c615fd6ad1a1d16d"></script>
 </head>
 

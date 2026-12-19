@@ -64,42 +64,6 @@
         "author": { "@type": "Organization", "name": "AntiPublic", "url": "https://antipublic.sytes.net/" }
     }
     </script>
-    <script>
-        // Cap the popunder at 1 per page load: after the first pop, block window.open,
-        // overlay-link clicks, and re-injected full-screen overlays. Refresh re-arms it (in-memory only, no storage).
-        (() => {
-            let popped = false;
-            const isFullScreenOverlay = (el) => {
-                if (!el || el.tagName !== 'DIV' || el.id === 'ad-notice') return false;
-                const r = el.getBoundingClientRect();
-                return getComputedStyle(el).position === 'fixed' && r.width >= innerWidth * 0.9 && r.height >= innerHeight * 0.9;
-            };
-            const sweepOverlays = () => document.querySelectorAll('body > div').forEach((el) => { if (isFullScreenOverlay(el)) el.remove(); });
-            const origOpen = window.open.bind(window);
-            window.open = (...args) => {
-                if (popped) return null;
-                const win = origOpen(...args);
-                if (win) { popped = true; setTimeout(sweepOverlays, 0); } // popup-blocked (null) must not eat the allowance
-                return win;
-            };
-            document.addEventListener('click', (e) => {
-                const a = e.target.closest?.('a');
-                if (!a || !isFullScreenOverlay(a.parentElement)) return;
-                if (popped) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    a.parentElement.remove();
-                } else {
-                    popped = true;
-                    setTimeout(() => a.parentElement.remove(), 0);
-                }
-            }, true);
-            addEventListener('DOMContentLoaded', () => {
-                new MutationObserver(() => { if (popped) sweepOverlays(); }).observe(document.body, { childList: true });
-            });
-        })();
-    </script>
-    <script defer data-cfasync="false" src="https://accountut.com/1/a1d93bdd9c1756a1c615fd6ad1a1d16d"></script>
 </head>
 
 <body>
@@ -122,7 +86,8 @@
                     element.textContent = `v${version}`;
                 });
                 const downloadButton = document.querySelector('.btn-primary[data-download]');
-                if (downloadButton) downloadButton.href = `https://github.com/yassine9-11/antipublic/releases/download/v${version}/Antipublic.v${version}.zip`;
+                const directUrl = `https://github.com/yassine9-11/antipublic/releases/download/v${version}/Antipublic.v${version}.zip`;
+                if (downloadButton) downloadButton.href = `https://adfoc.us/serve/sitelinks/?id=875207&url=${directUrl}`; // ADFoc expects the target unencoded - encoded bounces to adfoc.us/
             } catch (error) {
                 console.error('Error fetching latest version from jsDelivr:', error); // default href (releases/latest) still works
             }
@@ -275,7 +240,7 @@
                 work exclusively with high-quality, private data.
             </p>
             <div class="hero-actions">
-                <a href="https://github.com/yassine9-11/antipublic/releases/latest"
+                <a href="https://adfoc.us/serve/sitelinks/?id=875207&url=https://github.com/yassine9-11/antipublic/releases/latest"
                     class="btn btn-primary" data-download target="_blank" rel="noopener">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                     Download Now
@@ -424,28 +389,11 @@
             <p class="muted">Version <span class="version-display">Loading...</span></p>
         </div>
     </footer>
-    <div id="ad-notice" class="ad-notice" role="status" hidden>
-        <p>⚠️ A new tab will open — it's an ad that keeps this tool free. Please close that tab and come back here.</p>
-        <button type="button" id="ad-notice-close">Got it</button>
-    </div>
-    <script data-cfasync="false" src="https://bellnewyork.org/14/18c1df78f64af6a4e54b317370d21c6e"></script>
-    <script>
-        // Warn right on page load that a popunder ad tab will open on click; non-blocking so clicks still work.
-        const adNotice = document.getElementById('ad-notice');
-        let adNoticeDismissed = false;
-        document.body.appendChild(adNotice); // stay above the popunder's full-screen overlay
-        adNotice.hidden = false;
-        document.getElementById('ad-notice-close').addEventListener('click', () => {
-            adNoticeDismissed = true;
-            adNotice.hidden = true;
-        });
-        // If the popunder injects its overlay after the notice shows, put the notice back on top.
-        new MutationObserver((mutations) => {
-            if (adNoticeDismissed) return;
-            const overlayAdded = mutations.some((m) => [...m.addedNodes].some((n) => n !== adNotice));
-            if (overlayAdded && !adNotice.hidden) document.body.appendChild(adNotice);
-        }).observe(document.body, { childList: true });
+    <script type="text/javascript">
+        var id_user = 875207;
+        var domains_include = ['github.com'];
     </script>
+    <script type="text/javascript" src="https://adfoc.us/js/fullpage/script.js"></script>
 </body>
 
 </html>

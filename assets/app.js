@@ -149,7 +149,7 @@
             downloadButton.addEventListener('click', (event) => {
                 event.preventDefault();
                 modal.hidden = false;
-                continueBtn.focus();
+                modal.querySelector('.dl-notice-card').focus({ preventScroll: true });
             });
             continueBtn.addEventListener('click', () => {
                 window.open(downloadButton.href, '_blank', 'noopener');

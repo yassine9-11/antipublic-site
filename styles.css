@@ -660,8 +660,52 @@ main > section {
 /* ---------- Utility ---------- */
 
 
+/* ---------- Pre-download notice (ADFoc wait explanation) ---------- */
+.dl-notice {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(3, 5, 8, 0.78);
+    backdrop-filter: blur(4px);
+}
+.dl-notice[hidden] { display: none; }
+.dl-notice-card {
+    width: min(640px, 100%);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: 26px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+.dl-notice-card h2 { font-size: 1.35rem; margin: 0 0 10px; text-align: center; }
+.dl-notice-card p { color: var(--text-dim); margin: 0 0 16px; text-align: center; }
+.dl-notice-card p strong { color: var(--text); }
+.dl-notice-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-strong);
+}
+.dl-notice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 18px;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 720px) {
+    .dl-notice { padding: 12px; }
+    .dl-notice-card { padding: 20px 16px; }
+    .dl-notice-card h2 { font-size: 1.15rem; }
     main > section { margin: 64px 0; }
     .container { padding: 0 18px; }
     .panel, .panel-wide { padding: 28px; }

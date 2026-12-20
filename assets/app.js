@@ -137,3 +137,25 @@
             fetchRepoViews();
             fetchDatabaseStats();
         });
+
+        // Pre-download notice: explain that the 5s wait happens on the ADFoc page + where its Continue button is.
+        document.addEventListener('DOMContentLoaded', () => {
+            const downloadButton = document.querySelector('.btn-primary[data-download]');
+            const modal = document.getElementById('dl-notice');
+            const continueBtn = document.getElementById('dl-continue');
+            const cancelBtn = document.getElementById('dl-cancel');
+            if (!downloadButton || !modal || !continueBtn || !cancelBtn) return;
+            const closeNotice = () => { modal.hidden = true; };
+            downloadButton.addEventListener('click', (event) => {
+                event.preventDefault();
+                modal.hidden = false;
+                continueBtn.focus();
+            });
+            continueBtn.addEventListener('click', () => {
+                window.open(downloadButton.href, '_blank', 'noopener');
+                closeNotice();
+            });
+            cancelBtn.addEventListener('click', closeNotice);
+            modal.addEventListener('click', (event) => { if (event.target === modal) closeNotice(); });
+            document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !modal.hidden) closeNotice(); });
+        });

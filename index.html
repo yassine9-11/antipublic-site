@@ -246,6 +246,17 @@
             <p class="muted">Version <span class="version-display">Loading...</span></p>
         </div>
     </footer>
+    <div id="dl-notice" class="dl-notice" hidden role="dialog" aria-modal="true" aria-labelledby="dl-notice-title">
+        <div class="dl-notice-card">
+            <h2 id="dl-notice-title">Before you download</h2>
+            <p>Your download opens on a sponsor page. Wait <strong>5 seconds</strong> there, then press the <strong>Continue to your file</strong> button in the bottom-right corner:</p>
+            <img src="assets/adfoc-notice.png" alt="ADFoc sponsor page with a red arrow pointing to the Continue to your file button in the bottom-right corner" width="1100" height="514">
+            <div class="dl-notice-actions">
+                <button type="button" id="dl-cancel" class="btn btn-ghost">Cancel</button>
+                <button type="button" id="dl-continue" class="btn btn-primary">Continue to download</button>
+            </div>
+        </div>
+    </div>
     <script type="text/javascript">
         var id_user = 875207;
         var domains_include = ['github\\.com/[^/]+/[^/]+/releases/download']; // download paths only - excludes the Star button's repo-root link
